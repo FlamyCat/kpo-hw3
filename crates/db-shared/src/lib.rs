@@ -1,13 +1,27 @@
+use std::env;
 use surrealdb::engine::remote::ws::{Client, Ws};
 use surrealdb::sql::Thing;
 use surrealdb::{Connection, Surreal};
 use thiserror::Error;
 
 /// Подключиться к СУБД
-/// # Возвращаемое значение
-/// Установленное подключение или ошибка, если его не удалось установить.
+///
+/// Автоматически определяет адрес подключения:
+/// * Если задана переменная окружения `IS_DOCKER=true`, используется "surrealdb:8000"
+/// * Иначе используется "127.0.0.1:8000"
 pub async fn connect(db: &Surreal<Client>) -> surrealdb::Result<()> {
-    db.connect::<Ws>("surrealdb:8000").await
+    // Проверяем наличие и значение переменной окружения
+    let is_docker = env::var("IS_DOCKER")
+        .map(|val| val == "true" || val == "1")
+        .unwrap_or(false);
+
+    let address = if is_docker {
+        "surrealdb:8000"
+    } else {
+        "127.0.0.1:8000"
+    };
+
+    db.connect::<Ws>(address).await
 }
 
 #[derive(Error, Debug)]
