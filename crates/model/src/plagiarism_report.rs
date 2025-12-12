@@ -1,5 +1,8 @@
+use serde::{Deserialize, Serialize};
 use surrealdb::RecordId;
 
+#[derive(Clone, Debug, Serialize, Deserialize, Eq, PartialEq)]
 struct PlagiarismReport {
-    original_work_id: Option<RecordId>
+    #[serde(skip_serializing_if = "Option::is_none")]
+    original_work_id: Option<RecordId>,
 }
