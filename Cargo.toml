@@ -18,3 +18,9 @@ features = ["actix_extras"]
 
 [workspace.dependencies.utoipa-swagger-ui]
 version = "9.0.2"
+
+[workspace.dependencies.model]
+path = "crates/model"
+
+[workspace.dependencies.macros]
+path = "crates/macros"
