@@ -1,13 +1,13 @@
 use surrealdb::engine::remote::ws::{Client, Ws};
-use surrealdb::{Connection, Surreal};
 use surrealdb::sql::Thing;
+use surrealdb::{Connection, Surreal};
 use thiserror::Error;
 
 /// Подключиться к СУБД
 /// # Возвращаемое значение
 /// Установленное подключение или ошибка, если его не удалось установить.
-pub async fn connect() -> surrealdb::Result<Surreal<Client>> {
-    Surreal::new::<Ws>("surrealdb:8000").await
+pub async fn connect(db: &Surreal<Client>) -> surrealdb::Result<()> {
+    db.connect::<Ws>("surrealdb:8000").await
 }
 
 #[derive(Error, Debug)]
@@ -48,9 +48,9 @@ pub async fn relate_records<C: Connection>(
     let sql = format!("RELATE $in -> {} -> $out", relation_table);
 
     db.query(sql)
-      .bind(("in", in_rec))
-      .bind(("out", out_rec))
-      .await?;
+        .bind(("in", in_rec))
+        .bind(("out", out_rec))
+        .await?;
 
     Ok(())
 }
