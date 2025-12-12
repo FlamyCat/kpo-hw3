@@ -9,3 +9,6 @@ surrealdb.workspace = true
 db-shared.workspace = true
 macros.workspace = true
 model.workspace = true
+serde_json.workspace = true
+utoipa.workspace = true
+utoipa-swagger-ui.workspace = true
