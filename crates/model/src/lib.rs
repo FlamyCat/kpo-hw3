@@ -1,4 +1,4 @@
-mod submission;
-mod assignment;
-mod plagiarism_report;
-mod student;
+pub mod submission;
+pub mod assignment;
+pub mod plagiarism_report;
+pub mod student;
