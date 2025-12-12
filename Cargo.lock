@@ -371,6 +371,7 @@ dependencies = [
  "actix-web",
  "db-shared",
  "macros",
+ "model",
  "surrealdb",
 ]
 
