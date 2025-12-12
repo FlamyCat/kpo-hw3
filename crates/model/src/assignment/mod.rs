@@ -1,15 +1,15 @@
 pub mod messages;
 
-use serde::{Deserialize, Serialize, Serializer};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use surrealdb::RecordId;
 use utoipa::ToSchema;
-use messages::AssignmentRequest;
+use crate::assignment::messages::AssignmentRequest;
 
 #[derive(Clone, Debug, Serialize, Deserialize, Eq, PartialEq, ToSchema)]
 pub struct Assignment {
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[serde(serialize_with = "serialize_id")]
-    #[schema(value_type = Option<String>, example = "assignment:kc8392")]
+    #[serde(serialize_with = "serialize_id", deserialize_with = "deserialize_id")]
+    #[schema(value_type = Option<String>, example = "kc8392")]
     pub id: Option<RecordId>,
 
     #[schema(example = "Solve the equation x^2 + 2x + 1 = 0")]
@@ -17,7 +17,7 @@ pub struct Assignment {
 
     #[serde(default)]
     #[serde(serialize_with = "serialize_id_list")]
-    #[schema(value_type = Vec<String>, example = json!(["submission:abc", "submission:xyz"]))]
+    #[schema(value_type = Vec<String>, example = json!(["abc", "xyz"]))]
     pub submissions: Box<[RecordId]>,
 }
 
@@ -36,7 +36,7 @@ where
     S: Serializer,
 {
     match id {
-        Some(id) => serializer.serialize_str(&id.to_string()),
+        Some(rec_id) => serializer.serialize_str(&rec_id.key().to_string()),
         None => serializer.serialize_none(),
     }
 }
@@ -45,6 +45,20 @@ fn serialize_id_list<S>(ids: &[RecordId], serializer: S) -> Result<S::Ok, S::Err
 where
     S: Serializer,
 {
-    let strings: Vec<String> = ids.iter().map(|id| id.to_string()).collect();
+    let strings: Vec<String> = ids
+        .iter()
+        .map(|rec_id| rec_id.key().to_string())
+        .collect();
     serializer.collect_seq(strings)
+}
+
+fn deserialize_id<'de, D>(deserializer: D) -> Result<Option<RecordId>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let s: Option<String> = Option::deserialize(deserializer)?;
+    match s {
+        Some(id_str) => Ok(Some(RecordId::from(("assignment", id_str.as_str())))),
+        None => Ok(None),
+    }
 }
