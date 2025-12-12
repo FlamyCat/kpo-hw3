@@ -18,6 +18,7 @@ features = ["actix_extras"]
 
 [workspace.dependencies.utoipa-swagger-ui]
 version = "9.0.2"
+features = ["actix-web"]
 
 [workspace.dependencies.tokio]
 version = "1.48.0"
