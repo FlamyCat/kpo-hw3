@@ -8,3 +8,4 @@ actix-web.workspace = true
 surrealdb.workspace = true
 db-shared.workspace = true
 macros.workspace = true
+model.workspace = true
