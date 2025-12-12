@@ -28,3 +28,6 @@ path = "crates/model"
 
 [workspace.dependencies.macros]
 path = "crates/macros"
+
+[workspace.dependencies.db-shared]
+path = "crates/db-shared"
