@@ -1,0 +1,71 @@
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    container_name: surrealdb
+    command: start --user root --pass root rocksdb:data
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./surreal_data:/data
+
+  assignment-service:
+    build:
+      context: .
+      args:
+        - SERVICE_NAME=assignment-service
+    depends_on:
+      - surrealdb
+    environment:
+      - IS_DOCKER=true
+
+  student-service:
+    build:
+      context: .
+      args:
+        - SERVICE_NAME=student-service
+    depends_on:
+      - surrealdb
+    environment:
+      - IS_DOCKER=true
+
+  submission-analysis-service:
+    build:
+      context: .
+      args:
+        - SERVICE_NAME=submission-analysis-service
+    depends_on:
+      - surrealdb
+    environment:
+      - IS_DOCKER=true
+
+  submission-service:
+    build:
+      context: .
+      args:
+        - SERVICE_NAME=submission-service
+    depends_on:
+      - surrealdb
+      - submission-analysis-service
+    environment:
+      - IS_DOCKER=true
+      - ANALYSIS_SERVICE_URL=http://submission-analysis-service:8083
+
+  gateway:
+    build:
+      context: .
+      args:
+        - SERVICE_NAME=gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - surrealdb
+      - assignment-service
+      - student-service
+      - submission-service
+      - submission-analysis-service
+    environment:
+      - IS_DOCKER=true
+      - ASSIGNMENT_SERVICE_URL=http://assignment-service:8081
+      - STUDENT_SERVICE_URL=http://student-service:8082
+      - ANALYSIS_SERVICE_URL=http://submission-analysis-service:8083
+      - SUBMISSION_SERVICE_URL=http://submission-service:8084
