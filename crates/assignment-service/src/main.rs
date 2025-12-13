@@ -202,6 +202,11 @@ endpoint! {
         description: "Assignment and related submissions deleted",
         body: String,
         example: "Deleted"
+
+        status: 404,
+        description: "Requested assignment does not exist",
+        body: String,
+        example: "Assignment not found"
     ),
     handler body: {
         let id_str = path.into_inner();
