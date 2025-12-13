@@ -3917,6 +3917,16 @@ dependencies = [
 [[package]]
 name = "student-service"
 version = "0.1.0"
+dependencies = [
+ "actix-web",
+ "db-shared",
+ "macros",
+ "model",
+ "serde_json",
+ "surrealdb",
+ "utoipa",
+ "utoipa-swagger-ui",
+]
 
 [[package]]
 name = "submission-analysis-service"
