@@ -56,7 +56,7 @@ endpoint! {
         };
 
         let sql = "
-            SELECT id FROM submission
+            SELECT id, submitted_at FROM submission
             WHERE content = $text
               AND id != $req_id
               AND author_id != $req_author
