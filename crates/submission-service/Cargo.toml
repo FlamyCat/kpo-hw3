@@ -14,3 +14,4 @@ serde_json.workspace = true
 utoipa.workspace = true
 utoipa-swagger-ui.workspace = true
 tokio.workspace = true
+chrono = "0.4.42"
