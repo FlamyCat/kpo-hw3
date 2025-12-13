@@ -340,13 +340,13 @@ async fn main() -> std::io::Result<()> {
         .map_err(|e| std::io::Error::other(e.to_string()))?;
 
     let assignment_url =
-        std::env::var("ASSIGNMENT_SERVICE_URL").unwrap_or("http://127.0.0.1:8081".to_string());
+        std::env::var("ASSIGNMENT_SERVICE_URL").unwrap_or("http://0.0.0.0:8081".to_string());
     let student_url =
-        std::env::var("STUDENT_SERVICE_URL").unwrap_or("http://127.0.0.1:8082".to_string());
+        std::env::var("STUDENT_SERVICE_URL").unwrap_or("http://0.0.0.0:8082".to_string());
     let analysis_url =
-        std::env::var("ANALYSIS_SERVICE_URL").unwrap_or("http://127.0.0.1:8083".to_string());
+        std::env::var("ANALYSIS_SERVICE_URL").unwrap_or("http://0.0.0.0:8083".to_string());
     let submission_url =
-        std::env::var("SUBMISSION_SERVICE_URL").unwrap_or("http://127.0.0.1:8084".to_string());
+        std::env::var("SUBMISSION_SERVICE_URL").unwrap_or("http://0.0.0.0:8084".to_string());
 
     let app_state = web::Data::new(AppState {
         db,
@@ -357,7 +357,7 @@ async fn main() -> std::io::Result<()> {
         analysis_url,
     });
 
-    println!("Starting API Gateway on http://127.0.0.1:8080");
+    println!("Starting API Gateway on http://0.0.0.0:8080");
 
     HttpServer::new(move || {
         App::new()
@@ -386,7 +386,7 @@ async fn main() -> std::io::Result<()> {
                     .config(Config::default().try_it_out_enabled(true)),
             )
     })
-    .bind("127.0.0.1:8080")?
+    .bind("0.0.0.0:8080")?
     .run()
     .await
 }

@@ -9,7 +9,7 @@ use thiserror::Error;
 ///
 /// Автоматически определяет адрес подключения:
 /// * Если задана переменная окружения `IS_DOCKER=true`, используется "surrealdb:8000"
-/// * Иначе используется "127.0.0.1:8000"
+/// * Иначе используется "0.0.0.0:8000"
 pub async fn connect(db: &Surreal<Client>) -> surrealdb::Result<()> {
     // Проверяем наличие и значение переменной окружения
     let is_docker = env::var("IS_DOCKER")
@@ -19,7 +19,7 @@ pub async fn connect(db: &Surreal<Client>) -> surrealdb::Result<()> {
     let address = if is_docker {
         "surrealdb:8000"
     } else {
-        "127.0.0.1:8000"
+        "0.0.0.0:8000"
     };
 
     db.connect::<Ws>(address).await?;

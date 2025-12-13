@@ -344,7 +344,7 @@ async fn main() -> std::io::Result<()> {
                     .config(Config::default().try_it_out_enabled(true)),
             )
     })
-    .bind("127.0.0.1:8082")?
+    .bind("0.0.0.0:8082")?
     .run()
     .await
 }
