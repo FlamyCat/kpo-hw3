@@ -209,9 +209,8 @@ endpoint! {
 
         let sql = r#"
             BEGIN TRANSACTION;
-            LET $target = type::thing($rec_id);
-            DELETE submission WHERE ->submitted_to->(assignment WHERE id = $target);
-            DELETE $target;
+            DELETE submission WHERE ->submitted_to->(assignment WHERE id = $rec_id);
+            DELETE $rec_id RETURN BEFORE;
             COMMIT TRANSACTION;
         "#;
 
@@ -220,7 +219,15 @@ endpoint! {
             .await;
 
         match res {
-            Ok(_) => HttpResponse::Ok().body("Deleted"),
+            Ok(mut response) => {
+                let deleted_record: Result<Option<Assignment>, _> = response.take(1);
+
+                match deleted_record {
+                    Ok(Some(_)) => HttpResponse::Ok().body("Deleted"),
+                    Ok(None) => HttpResponse::NotFound().body("Assignment not found"),
+                    Err(e) => HttpResponse::InternalServerError().body(format!("Deserialization error: {}", e)),
+                }
+            },
             Err(e) => HttpResponse::InternalServerError().body(e.to_string()),
         }
     }
