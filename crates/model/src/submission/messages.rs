@@ -34,6 +34,7 @@ pub struct SubmissionResponse {
     pub content: String,
 
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(example = "https://quickchart.io/wordcloud?text=...")]
     pub word_cloud_url: Option<String>,
 }
 
