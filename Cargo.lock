@@ -1562,6 +1562,18 @@ dependencies = [
 [[package]]
 name = "gateway"
 version = "0.1.0"
+dependencies = [
+ "actix-web",
+ "db-shared",
+ "macros",
+ "model",
+ "reqwest",
+ "serde_json",
+ "surrealdb",
+ "tokio",
+ "utoipa",
+ "utoipa-swagger-ui",
+]
 
 [[package]]
 name = "generic-array"
