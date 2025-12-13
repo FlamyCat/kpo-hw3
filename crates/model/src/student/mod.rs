@@ -15,7 +15,6 @@ pub struct Student {
     pub first_name: String,
 
     /// Отчество.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub middle_name: Option<String>,
 
     /// Фамилия.
