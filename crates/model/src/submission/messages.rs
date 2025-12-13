@@ -32,4 +32,16 @@ pub struct SubmissionResponse {
 
     #[schema(example = "Here is my solution code...")]
     pub content: String,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub word_cloud_url: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, ToSchema)]
+pub struct SubmissionCreatedResponse {
+    #[schema(example = "submission_id_string")]
+    pub id: String,
+
+    #[schema(example = "https://quickchart.io/wordcloud?text=...")]
+    pub word_cloud_url: String,
 }
