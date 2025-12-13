@@ -4,3 +4,14 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+reqwest.workspace = true
+actix-web.workspace = true
+surrealdb.workspace = true
+db-shared.workspace = true
+macros.workspace = true
+model.workspace = true
+serde_json.workspace = true
+utoipa.workspace = true
+utoipa-swagger-ui.workspace = true
+serde.workspace = true
+tokio.workspace = true
