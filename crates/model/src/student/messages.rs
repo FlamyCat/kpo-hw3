@@ -18,12 +18,13 @@ pub struct StudentCreate {
 /// DTO для обновления студента (PUT)
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct StudentUpdate {
-    #[schema(example = "m3xwqp7b2r9vevcr2c17")]
+    #[schema(example = "student_id_string")]
     pub id: String,
 
     #[schema(example = "Ivan")]
     pub first_name: String,
 
+    #[serde(default)]
     #[serde(skip_serializing_if = "Option::is_none")]
     #[schema(example = "Ivanovich")]
     pub middle_name: Option<String>,
