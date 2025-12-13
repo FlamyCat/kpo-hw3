@@ -188,7 +188,7 @@ endpoint! {
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     let analysis_url = std::env::var("ANALYSIS_SERVICE_URL")
-        .unwrap_or_else(|_| "http://127.0.0.1:8083".to_string());
+        .unwrap_or_else(|_| "http://0.0.0.0:8083".to_string());
 
     let db = Surreal::init();
 
@@ -218,7 +218,7 @@ async fn main() -> std::io::Result<()> {
                     .config(Config::default().try_it_out_enabled(true)),
             )
     })
-    .bind("127.0.0.1:8084")?
+    .bind("0.0.0.0:8084")?
     .run()
     .await
 }
