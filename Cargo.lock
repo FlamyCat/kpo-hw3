@@ -1571,6 +1571,7 @@ dependencies = [
  "serde_json",
  "surrealdb",
  "tokio",
+ "urlencoding",
  "utoipa",
  "utoipa-swagger-ui",
 ]
