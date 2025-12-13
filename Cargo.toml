@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/assignment-service", "crates/db-shared", "crates/macros", "crates/model", "crates/student-service", "crates/submission-analysis-service", "crates/submission-service"]
+members = ["crates/assignment-service", "crates/db-shared", "crates/gateway", "crates/macros", "crates/model", "crates/student-service", "crates/submission-analysis-service", "crates/submission-service"]
 resolver = "3"
 
 [workspace.dependencies]
