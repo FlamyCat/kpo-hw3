@@ -4144,7 +4144,6 @@ dependencies = [
  "macros",
  "model",
  "reqwest",
- "serde",
  "serde_json",
  "surrealdb",
  "tokio",
