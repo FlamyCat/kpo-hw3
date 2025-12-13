@@ -3922,6 +3922,7 @@ dependencies = [
  "db-shared",
  "macros",
  "model",
+ "serde",
  "serde_json",
  "surrealdb",
  "utoipa",
