@@ -55,20 +55,19 @@ endpoint! {
             Err(e) => return HttpResponse::InternalServerError().body(format!("DB Error: {}", e)),
         };
 
-        // Ищем ID работы с таким же текстом, отличным ID, отличным автором, самую старую.
         let sql = "
-                SELECT id FROM submission
-                WHERE content = $text
-                  AND id != $current_id
-                  AND author_id != $author_id
-                ORDER BY submitted_at ASC
-                LIMIT 1;
-            ";
+            SELECT id FROM submission
+            WHERE content = $text
+              AND id != $req_id
+              AND author_id != $req_author
+            ORDER BY submitted_at ASC
+            LIMIT 1;
+        ";
 
         let query_result = db.db.query(sql)
             .bind(("text", current_sub.content))
-            .bind(("current_id", current_id.clone()))
-            .bind(("author_id", current_sub.author_id))
+            .bind(("req_id", current_id.clone()))
+            .bind(("req_author", current_sub.author_id))
             .await;
 
         let mut response = match query_result {
@@ -76,25 +75,29 @@ endpoint! {
             Err(e) => return HttpResponse::InternalServerError().body(format!("Query Error: {}", e)),
         };
 
-        let original_opt: Option<RecordId> = match response.take(0) {
+        #[derive(serde::Deserialize)]
+        struct IdRow {
+            id: RecordId,
+        }
+
+        let original_opt: Option<IdRow> = match response.take(0) {
             Ok(opt) => opt,
             Err(e) => return HttpResponse::InternalServerError().body(format!("Deserialization Error: {}", e)),
         };
 
         if let Some(row) = original_opt {
-            let original_id = row;
+            let original_id = row.id;
 
             let in_thing = Thing::from((
-                current_id.table().to_string().as_str(),
-                current_id.key().clone().to_string().as_str(),
+                current_id.table(),
+                current_id.key().to_string().as_str()
             ));
 
             let out_thing = Thing::from((
-                original_id.table().to_string().as_str(),
-                original_id.key().clone().to_string().as_str()
+                original_id.table(),
+                original_id.key().to_string().as_str()
             ));
 
-            // Сохраняем ребро current -> copies -> original
             if let Err(e) = db_shared::relate_records(&db.db, in_thing, out_thing, "copies").await {
                 return HttpResponse::InternalServerError().body(format!("Failed to save relation: {}", e));
             }
@@ -102,9 +105,9 @@ endpoint! {
             let report = PlagiarismReport {
                 original_work_id: Some(original_id),
             };
+
             HttpResponse::Ok().json(PlagiarismReportResponse::from(report))
         } else {
-            // Оригинал не найден
             let report = PlagiarismReport {
                 original_work_id: None,
             };
