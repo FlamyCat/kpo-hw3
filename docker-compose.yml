@@ -7,6 +7,29 @@ services:
       - "8000:8000"
     volumes:
       - ./surreal_data:/data
+    healthcheck:
+      test: ["CMD", "/surreal", "isready"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  db-init:
+    image: curlimages/curl:latest
+    container_name: db-init
+    depends_on:
+      surrealdb:
+        condition: service_healthy
+    volumes:
+      - ./setup.surql:/setup.surql
+    command: >
+      sh -c "
+        echo 'Applying schema...'
+        curl -v -X POST -u 'root:root' \
+          --header 'Accept: application/json' \
+          --data-binary @/setup.surql \
+          http://surrealdb:8000/sql
+        echo 'Schema applied!'
+      "
 
   assignment-service:
     build:
