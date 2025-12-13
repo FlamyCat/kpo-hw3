@@ -3932,6 +3932,17 @@ dependencies = [
 [[package]]
 name = "submission-analysis-service"
 version = "0.1.0"
+dependencies = [
+ "actix-web",
+ "db-shared",
+ "macros",
+ "model",
+ "serde",
+ "serde_json",
+ "surrealdb",
+ "utoipa",
+ "utoipa-swagger-ui",
+]
 
 [[package]]
 name = "submission-service"
