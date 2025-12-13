@@ -27,5 +27,5 @@ pub struct AssignmentResponse {
     pub statement: String,
 
     #[schema(example = json!(["abc", "xyz"]))]
-    pub submissions: Vec<String>,
+    pub submissions: Box<[String]>,
 }
