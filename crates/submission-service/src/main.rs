@@ -69,6 +69,7 @@ endpoint! {
             author_id: author_rec_id.clone(),
             submitted_at: Datetime::from(chrono::Utc::now()),
             content: dto.content,
+            word_cloud_url: None,
         };
 
         let created: Result<Option<Submission>, _> = db.db
