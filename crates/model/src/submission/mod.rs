@@ -1,12 +1,9 @@
 pub mod messages;
 
-use serde::{Deserialize, Serialize};
-use surrealdb::{
-    RecordId,
-    sql::Datetime
-};
-use utoipa::ToSchema;
 use messages::SubmissionResponse;
+use serde::{Deserialize, Serialize};
+use surrealdb::{RecordId, sql::Datetime};
+use utoipa::ToSchema;
 
 #[derive(Clone, Debug, Serialize, Deserialize, Eq, PartialEq, ToSchema)]
 pub struct Submission {

@@ -1,9 +1,9 @@
 pub mod messages;
 
+use messages::PlagiarismReportResponse;
 use serde::{Deserialize, Serialize};
 use surrealdb::RecordId;
 use utoipa::ToSchema;
-use messages::PlagiarismReportResponse;
 
 #[derive(Clone, Debug, Serialize, Deserialize, Eq, PartialEq, ToSchema)]
 pub struct PlagiarismReport {

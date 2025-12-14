@@ -1,8 +1,8 @@
 pub mod messages;
 
+use crate::student::messages::{StudentCreate, StudentUpdate};
 use serde::{Deserialize, Serialize};
 use surrealdb::RecordId;
-use crate::student::messages::{StudentCreate, StudentUpdate};
 
 /// Сущность базы данных.
 /// Не содержит списка работ.

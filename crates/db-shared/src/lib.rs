@@ -1,8 +1,11 @@
 use std::env;
-use surrealdb::engine::remote::ws::{Client, Ws};
-use surrealdb::sql::Thing;
-use surrealdb::{Connection, Surreal};
-use surrealdb::opt::auth::Root;
+use surrealdb::{
+    opt::auth::Root,
+    engine::remote::ws::{Client, Ws},
+    sql::Thing,
+    Connection,
+    Surreal
+};
 use thiserror::Error;
 
 /// Подключиться к СУБД
@@ -26,8 +29,9 @@ pub async fn connect(db: &Surreal<Client>) -> surrealdb::Result<()> {
 
     db.signin(Root {
         username: "root",
-        password: "root"
-    }).await?;
+        password: "root",
+    })
+    .await?;
 
     Ok(())
 }
