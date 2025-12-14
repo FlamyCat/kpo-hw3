@@ -3,7 +3,7 @@ use utoipa::ToSchema;
 
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct AnalysisRequest {
-    #[schema(example = "submission_id_string")]
+    #[schema(example = "1wz4xgw5nxyuv9hw85pc")]
     pub submission_id: String,
 }
 
