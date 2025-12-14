@@ -169,10 +169,7 @@ endpoint! {
                 }
             },
             Ok(None) => {
-                // Самой записи current_id не существует, либо вернулась пустота
-                // Для идемпотентности вернем "нет плагиата", хотя можно вернуть и 404
-                let report = PlagiarismReport { original_work_id: None };
-                HttpResponse::Ok().json(PlagiarismReportResponse::from(report))
+                HttpResponse::NotFound().body("Submission not found")
             },
             Err(e) => HttpResponse::InternalServerError().body(format!("Deserialization Error: {}", e)),
         }
