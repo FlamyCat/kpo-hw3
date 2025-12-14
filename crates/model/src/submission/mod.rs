@@ -33,7 +33,7 @@ impl From<Submission> for SubmissionResponse {
     fn from(entity: Submission) -> Self {
         Self {
             id: entity.id.map(|r| r.key().to_string()).unwrap_or_default(),
-            author_id: entity.author_id.to_string(),
+            author_id: entity.author_id.key().to_string(),
             submitted_at: entity.submitted_at,
             content: entity.content,
             word_cloud_url: entity.word_cloud_url,
