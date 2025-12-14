@@ -2,7 +2,7 @@ use actix_web::{web, App, HttpResponse, HttpServer};
 use macros::endpoint;
 use model::{
     assignment::messages::{AssignmentRequest, AssignmentResponse, AssignmentUpdate},
-    plagiarism_report::messages::PlagiarismReportResponse,
+    plagiarism_report::messages::{AnalysisRequest, PlagiarismReportResponse},
     student::messages::{StudentCreate, StudentResponse, StudentUpdate},
     submission::messages::{
         SubmissionCreate, SubmissionCreatedResponse, SubmissionResponse,
@@ -32,7 +32,7 @@ use utoipa_swagger_ui::{Config, SwaggerUi};
             AssignmentRequest, AssignmentResponse, AssignmentUpdate,
             StudentCreate, StudentResponse, StudentUpdate,
             SubmissionCreate, SubmissionResponse, SubmissionCreatedResponse,
-            PlagiarismReportResponse
+            PlagiarismReportResponse, AnalysisRequest
         )
     )
 )]
