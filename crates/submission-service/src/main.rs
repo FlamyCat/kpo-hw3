@@ -1,13 +1,13 @@
-use actix_web::{web, App, HttpResponse, HttpServer};
+use actix_web::{App, HttpResponse, HttpServer, web};
 use macros::endpoint;
 use model::submission::{
-    messages::{SubmissionCreate, SubmissionResponse},
     Submission,
+    messages::{SubmissionCreate, SubmissionResponse},
 };
 use surrealdb::{
-    engine::remote::ws::Client, sql::{Datetime, Thing},
-    RecordId,
-    Surreal,
+    RecordId, Surreal,
+    engine::remote::ws::Client,
+    sql::{Datetime, Thing},
 };
 use utoipa::OpenApi;
 use utoipa_swagger_ui::{Config, SwaggerUi};
@@ -187,8 +187,8 @@ endpoint! {
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    let analysis_url = std::env::var("ANALYSIS_SERVICE_URL")
-        .unwrap_or_else(|_| "http://0.0.0.0:8083".to_string());
+    let analysis_url =
+        std::env::var("ANALYSIS_SERVICE_URL").unwrap_or_else(|_| "http://0.0.0.0:8083".to_string());
 
     let db = Surreal::init();
 

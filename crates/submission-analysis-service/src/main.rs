@@ -1,13 +1,13 @@
-use actix_web::{web, App, HttpResponse, HttpServer};
+use actix_web::{App, HttpResponse, HttpServer, web};
 use macros::endpoint;
 use model::{
     plagiarism_report::{
-        messages::{AnalysisRequest, PlagiarismReportResponse},
         PlagiarismReport,
+        messages::{AnalysisRequest, PlagiarismReportResponse},
     },
     submission::Submission,
 };
-use surrealdb::{engine::remote::ws::Client, sql::Thing, RecordId, Surreal};
+use surrealdb::{RecordId, Surreal, engine::remote::ws::Client, sql::Thing};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::{Config, SwaggerUi};
 

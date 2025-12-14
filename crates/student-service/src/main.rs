@@ -1,17 +1,11 @@
-use actix_web::{web, App, HttpResponse, HttpServer};
+use actix_web::{App, HttpResponse, HttpServer, web};
 use macros::endpoint;
-use model::{
-    student::{
-        messages::{StudentCreate, StudentResponse, StudentUpdate},
-        Student
-    }
+use model::student::{
+    Student,
+    messages::{StudentCreate, StudentResponse, StudentUpdate},
 };
 use serde::Deserialize;
-use surrealdb::{
-    engine::remote::ws::Client,
-    RecordId,
-    Surreal
-};
+use surrealdb::{RecordId, Surreal, engine::remote::ws::Client};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::{Config, SwaggerUi};
 

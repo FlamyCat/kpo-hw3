@@ -1,19 +1,13 @@
-use actix_web::{web, App, HttpResponse, HttpServer};
+use actix_web::{App, HttpResponse, HttpServer, web};
 use macros::endpoint;
 use model::{
     assignment::messages::{AssignmentRequest, AssignmentResponse, AssignmentUpdate},
     plagiarism_report::messages::{AnalysisRequest, PlagiarismReportResponse},
     student::messages::{StudentCreate, StudentResponse, StudentUpdate},
-    submission::messages::{
-        SubmissionCreate, SubmissionCreatedResponse, SubmissionResponse,
-    }
+    submission::messages::{SubmissionCreate, SubmissionCreatedResponse, SubmissionResponse},
 };
 use reqwest::Client;
-use surrealdb::{
-    engine::remote::ws::Client as SurrealClient,
-    RecordId,
-    Surreal
-};
+use surrealdb::{RecordId, Surreal, engine::remote::ws::Client as SurrealClient};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::{Config, SwaggerUi};
 
@@ -291,7 +285,7 @@ async fn forward_request<T: serde::Serialize>(
     base_url: &str,
     path: &str,
     method: &str,
-    body: Option<T>
+    body: Option<T>,
 ) -> HttpResponse {
     let url = format!("{}{}", base_url, path);
     let mut builder = match method {
@@ -312,19 +306,20 @@ async fn forward_request<T: serde::Serialize>(
             let actix_status = actix_web::http::StatusCode::from_u16(status_u16)
                 .unwrap_or(actix_web::http::StatusCode::INTERNAL_SERVER_ERROR);
 
-            let content_type = resp.headers()
-                                   .get(reqwest::header::CONTENT_TYPE)
-                                   .and_then(|val| val.to_str().ok())
-                                   .map(|s| s.to_string())
-                                   .unwrap_or_else(|| "text/plain".to_string());
+            let content_type = resp
+                .headers()
+                .get(reqwest::header::CONTENT_TYPE)
+                .and_then(|val| val.to_str().ok())
+                .map(|s| s.to_string())
+                .unwrap_or_else(|| "text/plain".to_string());
 
             let content = resp.bytes().await.unwrap_or_default();
 
             HttpResponse::build(actix_status)
                 .content_type(content_type)
                 .body(content)
-        },
-        Err(e) => HttpResponse::InternalServerError().body(format!("Gateway proxy error: {}", e))
+        }
+        Err(e) => HttpResponse::InternalServerError().body(format!("Gateway proxy error: {}", e)),
     }
 }
 
