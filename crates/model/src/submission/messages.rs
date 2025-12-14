@@ -2,22 +2,22 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use surrealdb::sql::Datetime;
 
-/// DTO для создания новой работы
+/// DTO for creating submissions
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct SubmissionCreate {
     #[schema(example = "Here is my solution...")]
     pub content: String,
 
-    /// ID студента (без таблицы)
+    /// The ID of a student who submitted this work
     #[schema(example = "zi1yqmaesl1qdlhbmwjr")]
     pub author_id: String,
 
-    /// ID задания, к которому относится работа (без таблицы)
+    /// The ID of the assignment this submission is for
     #[schema(example = "zi1yqmaesl1qdlhbmwjr")]
     pub assignment_id: String,
 }
 
-/// DTO для ответа клиенту
+/// DTO with service response
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct SubmissionResponse {
     #[schema(example = "zi1yqmaesl1qdlhbmwjr")]
@@ -26,13 +26,14 @@ pub struct SubmissionResponse {
     #[schema(example = "zi1yqmaesl1qdlhbmwjr")]
     pub author_id: String,
 
-    /// Дата и время отправки (ISO 8601)
+    /// Date and time of submission (ISO 8601)
     #[schema(value_type = String, format = "date-time", example = "2023-10-15T12:00:00Z")]
     pub submitted_at: Datetime,
 
     #[schema(example = "Here is my solution code...")]
     pub content: String,
 
+    /// Link to the word cloud of this submission
     #[serde(skip_serializing_if = "Option::is_none")]
     #[schema(example = "https://quickchart.io/wordcloud?text=...")]
     pub word_cloud_url: Option<String>,
@@ -43,6 +44,7 @@ pub struct SubmissionCreatedResponse {
     #[schema(example = "submission_id_string")]
     pub id: String,
 
+    /// Link to the word cloud of this submission
     #[schema(example = "https://quickchart.io/wordcloud?text=...")]
     pub word_cloud_url: String,
 }

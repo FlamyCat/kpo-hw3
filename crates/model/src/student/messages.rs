@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-/// DTO для создания студента (POST)
+/// DTO for creating students (POST)
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct StudentCreate {
     #[schema(example = "Ivan")]
@@ -15,7 +15,7 @@ pub struct StudentCreate {
     pub last_name: String,
 }
 
-/// DTO для обновления студента (PUT)
+/// DTO for updating students (PUT)
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct StudentUpdate {
     #[schema(example = "student_id_string")]
@@ -33,7 +33,7 @@ pub struct StudentUpdate {
     pub last_name: String,
 }
 
-/// DTO для ответа клиенту (GET)
+/// DTO with service response (GET)
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct StudentResponse {
     #[schema(example = "m3xwqp7b2r9vevcr2c17")]
@@ -49,7 +49,7 @@ pub struct StudentResponse {
     #[schema(example = "Ivanov")]
     pub last_name: String,
 
-    /// Список ID отправленных работ.
+    /// Submissions' IDs list.
     #[schema(example = json!(["zi1yqmaesl1qdlhbmwjr", "m3xwqp7b2r9vevcr2c17"]))]
     pub submissions: Box<[String]>,
 }
