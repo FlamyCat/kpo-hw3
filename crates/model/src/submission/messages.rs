@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 use surrealdb::sql::Datetime;
+use utoipa::ToSchema;
 
 /// DTO for creating submissions
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
