@@ -1,5 +1,6 @@
 use actix_web::{App, HttpResponse, HttpServer, web};
 use macros::endpoint;
+use model::assignment::Assignment;
 use model::submission::{
     Submission,
     messages::{SubmissionCreate, SubmissionResponse},
@@ -56,7 +57,7 @@ endpoint! {
             return HttpResponse::NotFound().body(format!("Student not found: {}", dto.author_id));
         }
 
-        let assignment_exists: Option<model::assignment::Assignment> = match db.db.select(assignment_rec_id.clone()).await {
+        let assignment_exists: Option<Assignment> = match db.db.select(assignment_rec_id.clone()).await {
             Ok(res) => res,
             Err(e) => return HttpResponse::InternalServerError().body(e.to_string()),
         };
