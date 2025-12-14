@@ -22,18 +22,22 @@ services:
       surrealdb:
         condition: service_healthy
     volumes:
-      - ./setup.surql:/setup.surql
+      - ./setup.surql:/tmp/setup.surql
     command:
         - sh
         - -c
         - |
-          echo 'Applying schema...'
+          echo "Checking file..."
+          ls -l /tmp/setup.surql
+          
+          echo "Applying schema..."
           curl -v -X POST \
-            -u 'root:root' \
-            -H 'Accept: application/json' \
-            --data-binary @/setup.surql \
+            -u "root:root" \
+            -H "Accept: application/json" \
+            --data-binary @/tmp/setup.surql \
             http://surrealdb:8000/sql
-          echo 'Schema applied!'
+            
+          echo "Schema applied!"
 
   assignment-service:
     build:
