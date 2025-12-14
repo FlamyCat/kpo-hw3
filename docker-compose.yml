@@ -2,34 +2,38 @@ services:
   surrealdb:
     image: surrealdb/surrealdb:latest
     container_name: surrealdb
-    command: start --user root --pass root rocksdb:data
+    user: root
+    command: start --user root --pass root rocksdb:/data
     ports:
       - "8000:8000"
     volumes:
-      - ./surreal_data:/data
+      - surrealdb-data:/data
     healthcheck:
       test: ["CMD", "/surreal", "isready"]
       interval: 5s
       timeout: 5s
       retries: 5
-
+      
   db-init:
     image: curlimages/curl:latest
     container_name: db-init
+    user: root
     depends_on:
       surrealdb:
         condition: service_healthy
     volumes:
       - ./setup.surql:/setup.surql
-    command: >
-      sh -c "
-        echo 'Applying schema...'
-        curl -v -X POST -u 'root:root' \
-          --header 'Accept: application/json' \
-          --data-binary @/setup.surql \
-          http://surrealdb:8000/sql
-        echo 'Schema applied!'
-      "
+    command:
+        - sh
+        - -c
+        - |
+          echo 'Applying schema...'
+          curl -v -X POST \
+            -u 'root:root' \
+            -H 'Accept: application/json' \
+            --data-binary @/setup.surql \
+            http://surrealdb:8000/sql
+          echo 'Schema applied!'
 
   assignment-service:
     build:
@@ -37,7 +41,8 @@ services:
       args:
         - SERVICE_NAME=assignment-service
     depends_on:
-      - surrealdb
+      surrealdb:
+        condition: service_healthy
     environment:
       - IS_DOCKER=true
 
@@ -47,7 +52,8 @@ services:
       args:
         - SERVICE_NAME=student-service
     depends_on:
-      - surrealdb
+      surrealdb:
+        condition: service_healthy
     environment:
       - IS_DOCKER=true
 
@@ -57,7 +63,8 @@ services:
       args:
         - SERVICE_NAME=submission-analysis-service
     depends_on:
-      - surrealdb
+      surrealdb:
+        condition: service_healthy
     environment:
       - IS_DOCKER=true
 
@@ -67,8 +74,10 @@ services:
       args:
         - SERVICE_NAME=submission-service
     depends_on:
-      - surrealdb
-      - submission-analysis-service
+      surrealdb:
+        condition: service_healthy
+      submission-analysis-service:
+        condition: service_started
     environment:
       - IS_DOCKER=true
       - ANALYSIS_SERVICE_URL=http://submission-analysis-service:8083
@@ -81,14 +90,22 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - surrealdb
-      - assignment-service
-      - student-service
-      - submission-service
-      - submission-analysis-service
+      surrealdb:
+        condition: service_healthy
+      assignment-service:
+        condition: service_started
+      student-service:
+        condition: service_started
+      submission-service:
+        condition: service_started
+      submission-analysis-service:
+        condition: service_started
     environment:
       - IS_DOCKER=true
       - ASSIGNMENT_SERVICE_URL=http://assignment-service:8081
       - STUDENT_SERVICE_URL=http://student-service:8082
       - ANALYSIS_SERVICE_URL=http://submission-analysis-service:8083
       - SUBMISSION_SERVICE_URL=http://submission-service:8084
+
+volumes:
+  surrealdb-data:
