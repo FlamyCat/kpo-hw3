@@ -1,17 +1,17 @@
-FROM rust:1.92-slim-bookworm as chef
+FROM rust:1.92-slim-bookworm AS chef
 RUN apt-get update && apt-get install -y pkg-config libssl-dev curl
 RUN cargo install cargo-chef 
 WORKDIR /app
 
-FROM chef as planner
+FROM chef AS planner
 COPY . .
 RUN cargo chef prepare --recipe-path recipe.json
 
-FROM chef as cacher
+FROM chef AS cacher
 COPY --from=planner /app/recipe.json recipe.json
 RUN cargo chef cook --release --recipe-path recipe.json
 
-FROM chef as builder
+FROM chef AS builder
 COPY . .
 COPY --from=cacher /app/target target
 COPY --from=cacher /usr/local/cargo /usr/local/cargo
